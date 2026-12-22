@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TryOut CPNS Indonesia — Simulasi CAT BKN SKD (TWK, TIU, TKP)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="app-header" id="app-header">
+    <div class="header-inner">
+      <button type="button" class="brand-lockup" data-nav-view="dashboard" aria-label="Kembali ke beranda TryOut CPNS">
+        <span class="brand-emblem" aria-hidden="true">
+          <svg viewBox="0 0 28 28" fill="none">
+            <rect width="28" height="28" rx="8" fill="url(#cpnsBrandGrad)"/>
+            <path d="M14 7L22 11L14 15L6 11L14 7Z" fill="#ffffff"/>
+            <path d="M9.5 13.4V17.5C9.5 19 11.5 20.5 14 20.5C16.5 20.5 18.5 19 18.5 17.5V13.4L14 15.6L9.5 13.4Z" fill="#dbeafe"/>
+            <defs>
+              <linearGradient id="cpnsBrandGrad" x1="0" y1="0" x2="28" y2="28" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#1d4ed8"/>
+                <stop offset="1" stop-color="#5e02f5"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>TryOut CPNS Indonesia</strong>
+          <small>Simulasi CAT SKD Mandiri</small>
+        </span>
+      </button>
+
+      <nav class="top-nav" aria-label="Navigasi utama">
+        <button type="button" class="nav-pill active" data-nav-view="dashboard">Paket Try Out</button>
+        <button type="button" class="nav-pill" data-nav-view="section-practice">Latihan Topik</button>
+        <button type="button" class="nav-pill" data-nav-view="history">Riwayat &amp; Progres</button>
+      </nav>
+
+      <button type="button" class="profile-chip" data-action="open-profile-modal" title="Atur profil dan jalur passing grade">
+        <span class="profile-avatar" aria-hidden="true">ASN</span>
+        <span id="header-profile-text">Pejuang ASN • Formasi Umum</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="app-main" class="app-main"></main>
+
+  <footer class="app-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>TryOut CPNS Indonesia — Latihan Mandiri CAT SKD</strong>
+        <p>Seluruh bank soal (110 soal TWK, TIU, TKP), skor ambang batas KemenPANRB, dan riwayat tersimpan lokal di browser Anda.</p>
+      </div>
+      <div class="footer-meta">
+        <span>Passing Grade Umum: TWK 65 • TIU 80 • TKP 166</span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+
+  <script src="js/data-twk.js"></script>
+  <script src="js/data-tiu.js"></script>
+  <script src="js/data-tkp.js"></script>
+  <script src="js/packages.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/views.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
