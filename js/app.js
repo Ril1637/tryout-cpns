@@ -26,13 +26,15 @@
     sampler: {
       index: 0,
       answers: {},
-      submitted: false
+      submitted: false,
+      questionIds: [...(window.CPNS_SAMPLER_IDS || [])]
     },
     practiceConfig: {
       subtest: 'ALL',
       topic: 'ALL',
       count: '10',
       mode: 'belajar',
+      prioritizeUnseen: true,
       shuffle: true
     }
   };
@@ -306,7 +308,16 @@
       return true;
     });
 
-    if (ui.practiceConfig.shuffle) {
+    if (ui.practiceConfig.prioritizeUnseen !== false) {
+      const seenSet = E.getSeenQuestionIds(appState.history);
+      let unseen = pool.filter((q) => !seenSet.has(q.id));
+      let seen = pool.filter((q) => seenSet.has(q.id));
+      if (ui.practiceConfig.shuffle) {
+        unseen = shuffleArray(unseen);
+        seen = shuffleArray(seen);
+      }
+      pool = [...unseen, ...seen];
+    } else if (ui.practiceConfig.shuffle) {
       pool = shuffleArray(pool);
     }
 
@@ -433,13 +444,17 @@
         const pkgId = actionEl.getAttribute('data-package-id');
         const pkg = window.CPNS_PACKAGES.find((p) => p.id === pkgId);
         if (!pkg) return;
+        const seenSet = E.getSeenQuestionIds(appState.history);
+        const qIds = pkg.dynamicCounts
+          ? E.pickSmartQuestions(pkg.dynamicCounts, seenSet)
+          : pkg.questionIds;
         beginSession({
           packageId: pkg.id,
           kind: 'tryout',
           mode: 'ujian',
           title: pkg.title,
           durationMinutes: pkg.durationMinutes,
-          questionIds: pkg.questionIds
+          questionIds: qIds
         });
         break;
       }
@@ -662,7 +677,7 @@
         break;
       }
       case 'sampler-select': {
-        const ids = window.CPNS_SAMPLER_IDS || [];
+        const ids = ui.sampler.questionIds || [];
         const qId = ids[ui.sampler.index];
         const optIdx = parseInt(actionEl.getAttribute('data-option-index'), 10);
         if (qId && !Number.isNaN(optIdx)) {
@@ -678,7 +693,7 @@
         }
         break;
       case 'sampler-next': {
-        const total = (window.CPNS_SAMPLER_IDS || []).length;
+        const total = (ui.sampler.questionIds || []).length;
         if (ui.sampler.index < total - 1) {
           ui.sampler.index += 1;
           render();
@@ -687,7 +702,7 @@
       }
       case 'sampler-jump': {
         const idx = parseInt(actionEl.getAttribute('data-index'), 10);
-        const total = (window.CPNS_SAMPLER_IDS || []).length;
+        const total = (ui.sampler.questionIds || []).length;
         if (!Number.isNaN(idx) && idx >= 0 && idx < total) {
           ui.sampler.index = idx;
           render();
@@ -699,9 +714,26 @@
         render();
         break;
       case 'sampler-reset':
-        ui.sampler = { index: 0, answers: {}, submitted: false };
+        ui.sampler = {
+          index: 0,
+          answers: {},
+          submitted: false,
+          questionIds: ui.sampler.questionIds || [...(window.CPNS_SAMPLER_IDS || [])]
+        };
         render();
         break;
+      case 'sampler-shuffle': {
+        const seenSet = E.getSeenQuestionIds(appState.history);
+        ui.sampler = {
+          index: 0,
+          answers: {},
+          submitted: false,
+          questionIds: E.pickRandomSamplerIds(5, seenSet)
+        };
+        showToast('5 soal simulasi baru telah diacak dari bank soal.', 'info');
+        render();
+        break;
+      }
       case 'confirm-reset-all':
         stopTimer();
         appState = resetAll();
@@ -765,6 +797,8 @@
       ui.practiceConfig.count = e.target.value;
     } else if (e.target.id === 'prac-mode') {
       ui.practiceConfig.mode = e.target.value;
+    } else if (e.target.id === 'prac-unseen') {
+      ui.practiceConfig.prioritizeUnseen = e.target.checked;
     } else if (e.target.id === 'prac-shuffle') {
       ui.practiceConfig.shuffle = e.target.checked;
     } else if (e.target.id === 'import-json-input') {

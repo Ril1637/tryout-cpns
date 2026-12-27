@@ -613,6 +613,7 @@ select {
   transition: width 0.4s ease;
 }
 
+.fill-coverage { background: linear-gradient(90deg, var(--primary), var(--secondary)); }
 .fill-twk { background: var(--primary); }
 .fill-tiu { background: var(--amber); }
 .fill-tkp { background: var(--emerald); }
@@ -1036,8 +1037,8 @@ select {
 
 .packages-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 22px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
 }
 
 .package-card {

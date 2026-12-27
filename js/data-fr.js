@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Bank Soal Tambahan HOTS & FR Terbaru (15 Soal Orisinal: 5 TWK, 5 TIU, 5 TKP)
+   Bank Soal Tambahan HOTS & FR Terbaru (30 Soal Orisinal: 10 TWK, 10 TIU, 10 TKP)
    Digunakan pada Widget Simulasi Cepat 5 Soal, Bundle Akselerasi, & Latihan Topik
    ========================================================================== */
 
@@ -284,5 +284,276 @@ window.CPNS_BANK_FR = [
     explanation:
       'Penguatan wawasan kebangsaan terhadap sikap apatis maupun bibit penolakan simbol negara dilakukan pertama-tama secara dialogis, edukatif, dan menginspirasi pemahaman nilai kebangsaan tanpa mengucilkan atau membiarkan sikap tersebut mengakar (poin 5).',
     tip: 'Hadapi sikap apatis terhadap simbol/nilai kebangsaan dengan dialog hangat yang membangun kesadaran nasionalisme.'
+  },
+  // --- 5 SOAL TWK FR TAMBAHAN ---
+  {
+    id: 'fr-twk-06',
+    subtest: 'TWK',
+    topic: 'Nasionalisme',
+    difficulty: 'FR / HOTS',
+    question:
+      'Sebuah portal layanan publik daerah dirancang dengan seluruh menu, tombol, dan pesan kesalahan dalam bahasa asing agar tampak berkelas internasional, sehingga warga di daerah pedesaan kesulitan mengakses hak layanannya. Langkah perancangan ulang yang paling sesuai dengan semangat Sumpah Pemuda dan UU No. 24 Tahun 2009 adalah...',
+    options: [
+      'Menghapus seluruh layanan digital agar warga kembali mengisi blangko kertas',
+      'Menyediakan antarmuka utama dalam Bahasa Indonesia yang jelas dan komunikatif sebagai bahasa persatuan, disertai opsi bahasa asing bagi pengguna mancanegara bila diperlukan',
+      'Meminta warga desa mengikuti kursus bahasa asing terlebih dahulu sebelum mengurus izin',
+      'Mengganti seluruh menu dengan singkatan teknis agar lebih ringkas',
+      'Menyerahkan urusan terjemahan kepada pengunjung melalui aplikasi pihak ketiga'
+    ],
+    correctIndex: 1,
+    explanation:
+      'Bahasa Indonesia adalah bahasa negara dan bahasa persatuan yang menjamin aksesibilitas setara bagi seluruh rakyat dari Sabang sampai Merauke tanpa diskriminasi.',
+    tip: 'Layanan publik Indonesia wajib mengutamakan Bahasa Indonesia yang lugas agar inklusif bagi seluruh warga.'
+  },
+  {
+    id: 'fr-twk-07',
+    subtest: 'TWK',
+    topic: 'Pilar Negara',
+    difficulty: 'FR / HOTS',
+    question:
+      'Pasal 29 Ayat (2) UUD Negara Republik Indonesia Tahun 1945 menyatakan bahwa negara menjamin kemerdekaan tiap-tiap penduduk untuk memeluk agamanya masing-masing dan untuk beribadat menurut agamanya dan kepercayaannya itu. Implementasi paling tepat bagi aparatur pemerintahan daerah dalam menjaga jaminan konstitusi tersebut adalah...',
+    options: [
+      'Mengharuskan seluruh warga daerah mengikuti perayaan satu tradisi keagamaan mayoritas',
+      'Memberikan pelayanan izin serta perlindungan keamanan peribadatan secara adil dan setara sesuai aturan hukum bagi seluruh penduduk tanpa diskriminasi',
+      'Membatasi pendirian tempat ibadah hanya untuk kelompok dengan jumlah anggota terbanyak',
+      'Menyerahkan urusan perizinan rumah ibadah sepenuhnya kepada organisasi swasta tanpa peran negara',
+      'Melarang kegiatan doa bersama di ruang publik bagi semua kelompok masyarakat'
+    ],
+    correctIndex: 1,
+    explanation:
+      'Jaminan konstitusional Pasal 29 Ayat (2) UUD 1945 menuntut pemerintah bersikap adil, melindungi hak beribadah setiap penduduk menurut agama dan kepercayaannya, serta memastikan ketertiban umum berdasarkan hukum.',
+    tip: 'Pasal 29(2) UUD 1945 menjamin kemerdekaan beragama & beribadat secara setara oleh negara.'
+  },
+  {
+    id: 'fr-twk-08',
+    subtest: 'TWK',
+    topic: 'Integritas',
+    difficulty: 'FR / HOTS',
+    question:
+      'Menjelang rekrutmen pegawai kontrak teknis di sebuah dinas, seorang kerabat pejabat tinggi daerah menitipkan nama keponakannya agar langsung diluluskan tanpa mengikuti uji praktik komputer seperti pelamar lainnya. Sikap panitia yang menjunjung integritas dan sistem merit adalah...',
+    options: [
+      'Meluluskan titipan tersebut demi menghormati posisi pejabat tinggi daerah',
+      'Mewajibkan pelamar tersebut mengikuti seluruh tahapan seleksi terbuka secara objektif berdasarkan nilai kompetensi tanpa perlakuan khusus',
+      'Memberinya soal uji praktik yang jauh lebih mudah dibanding peserta lain',
+      'Mengurangi nilai peserta lain agar posisi keponakan pejabat naik peringkat',
+      'Menunda pengumuman hasil seleksi sampai tekanan politik mereda'
+    ],
+    correctIndex: 1,
+    explanation:
+      'Sistem merit dan prinsip antikorupsi menolak nepotisme maupun intervensi jabatan. Semua pelamar wajib bersaing secara adil dan objektif berdasarkan kualifikasi dan kompetensi.',
+    tip: 'Integritas kepegawaian = tegakkan sistem merit (kompetensi objektif) dan tolak intervensi/nepotisme.'
+  },
+  {
+    id: 'fr-twk-09',
+    subtest: 'TWK',
+    topic: 'Bela Negara',
+    difficulty: 'FR / HOTS',
+    question:
+      'Masuknya produk tekstil selundupan ilegal tanpa cukai dan bea masuk ke pasar tradisional membuat produk UMKM dalam negeri kalah bersaing dan mengurangi penerimaan pajak negara. Wujud kesadaran bela negara di bidang ekonomi yang tepat dilakukan warga dan ASN adalah...',
+    options: [
+      'Tetap membeli barang selundupan selama harganya jauh lebih murah',
+      'Menolak membeli barang ilegal tanpa bea cukai, mengutamakan produk lokal yang sah dan taat pajak, serta melaporkan praktik penyelundupan ke otoritas terkait',
+      'Menutup seluruh toko pakaian di pasar tradisional secara sepihak',
+      'Membiarkan peredaran barang ilegal karena menjadi tanggung jawab petugas pelabuhan semata',
+      'Menjual kembali barang selundupan secara daring agar tidak terlihat di toko fisik'
+    ],
+    correctIndex: 1,
+    explanation:
+      'Penyelundupan merugikan penerimaan negara dan industri nasional. Kesadaran berbangsa dan bernegara tampak dari kepatuhan mendukung ekonomi legal, produk dalam negeri, serta pelaporan pelanggaran.',
+    tip: 'Bela negara di bidang ekonomi = tolak barang selundupan/ilegal, dukung produk taat pajak & UMKM nasional.'
+  },
+  {
+    id: 'fr-twk-10',
+    subtest: 'TWK',
+    topic: 'Bahasa Indonesia',
+    difficulty: 'FR / HOTS',
+    question:
+      'Manakah kalimat berikut yang seluruh bentuk kata serapan dan gabungan katanya ditulis secara BAKU menurut KBBI dan EYD V?',
+    options: [
+      'Tim harus mempertanggung jawabkan pengunaan dana kordinasi secara transparan.',
+      'Setiap unit wajib mempertanggungjawabkan pengelolaan anggaran koordinasi demi efisiensi sistem kerja.',
+      'Peningkatan kwalitas pelayanan membutuhkan sistim evaluasi yang obyektif dan konsisten.',
+      'Kepala dinas menyetujui jadwal aktifitas kerja sama antar instansi di daerah.',
+      'Seluruh pegawai diminta mendownload formulir ijin cuti sebelum tanggal efektif.'
+    ],
+    correctIndex: 1,
+    explanation:
+      'Opsi B baku sepenuhnya: **mempertanggungjawabkan** (gabungan kata yang mendapat awalan dan akhiran sekaligus ditulis serangkai), **koordinasi** (bukan *kordinasi*), **efisiensi**, dan **sistem** (bukan *sistim*). Kesalahan lain: A (*mempertanggung jawabkan*, *pengunaan*, *kordinasi*), C (*kwalitas*, *sistim*, *obyektif*), D (*aktifitas*, *antar instansi* harus *antarinstansi*), E (*mendownload*, *ijin*).',
+    tip: 'Gabungan kata berimbuhan depan+belakang sekaligus (di-…-kan, meN-…-kan) ditulis SERANGKAI: mempertanggungjawabkan, menandatangani, menyebarluaskan!'
+  },
+
+  // --- 5 SOAL TIU FR TAMBAHAN ---
+  {
+    id: 'fr-tiu-06',
+    subtest: 'TIU',
+    topic: 'Numerik - Soal Cerita',
+    difficulty: 'FR / HOTS',
+    question:
+      'Sebuah konveksi mampu menjahit 180 seragam kerja dalam waktu 6 hari dengan mempekerjakan 10 penjahit berkecepatan sama. Jika konveksi menerima pesanan 240 seragam yang harus selesai dalam 4 hari, banyak penjahit yang diperlukan adalah...',
+    options: ['15 orang', '16 orang', '18 orang', '20 orang', '24 orang'],
+    correctIndex: 3,
+    explanation:
+      'Kapasitas per penjahit per hari = 180 ÷ (10 × 6) = 180 ÷ 60 = 3 seragam/hari. Untuk menyelesaikan 240 seragam dalam 4 hari dibutuhkan 240 ÷ 4 = 60 seragam/hari, sehingga banyak penjahit = 60 ÷ 3 = 20 orang.',
+    tip: 'Gunakan rumus O1 ÷ (S1 × W1) = O2 ÷ (S2 × W2) untuk soal proyek dengan jumlah hasil dan hari sekaligus!'
+  },
+  {
+    id: 'fr-tiu-07',
+    subtest: 'TIU',
+    topic: 'Numerik - Deret Angka',
+    difficulty: 'FR / HOTS',
+    question: 'Tentukan angka yang tepat untuk melanjutkan deret: 7, 10, 16, 28, 52, 100, ...',
+    options: ['148', '172', '188', '196', '204'],
+    correctIndex: 3,
+    explanation:
+      'Selisih antarsuku selalu berlipat dua: +3, +6, +12, +24, +48. Selisih berikutnya adalah 48 × 2 = +96, sehingga suku selanjutnya 100 + 96 = 196 (juga memenuhi pola ×2 − 4).',
+    tip: 'Uji rasio selisih ketika angka deret membesar semakin cepat (3 → 6 → 12 → 24 → 48 → 96).'
+  },
+  {
+    id: 'fr-tiu-08',
+    subtest: 'TIU',
+    topic: 'Numerik - Soal Cerita',
+    difficulty: 'FR / HOTS',
+    question:
+      'Mobil dinas berangkat dari Kota P menuju Kota Q pada pukul 08.00 WIB dengan kecepatan rata-rata 60 km/jam. Satu jam kemudian (pukul 09.00 WIB), mobil patroli berangkat menyusul lewat rute yang sama dengan kecepatan rata-rata 80 km/jam. Pada pukul berapakah mobil patroli tepat menyusul mobil dinas?',
+    options: [
+      '11.00 WIB',
+      '11.30 WIB',
+      '12.00 WIB',
+      '12.30 WIB',
+      '13.00 WIB'
+    ],
+    correctIndex: 2,
+    explanation:
+      'Selama 1 jam pertama (08.00–09.00), mobil dinas menempuh jarak 60 × 1 = 60 km. Selisih kecepatan = 80 − 60 = 20 km/jam. Waktu menyusul = Selisih jarak ÷ Selisih kecepatan = 60 ÷ 20 = 3 jam setelah pukul 09.00 WIB, yaitu pukul 12.00 WIB.',
+    tip: 'Rumus cepat susul-menyusul: Waktu susul = Jarak tertinggal ÷ (V2 − V1).'
+  },
+  {
+    id: 'fr-tiu-09',
+    subtest: 'TIU',
+    topic: 'Verbal - Analitis',
+    difficulty: 'FR / HOTS',
+    question:
+      'Lima peserta pelatihan (K, L, M, N, dan O) duduk berjajar pada kursi nomor 1 sampai 5 dari kiri ke kanan.\n• M duduk tepat di kursi tengah (nomor 3).\n• K duduk tepat di sebelah kiri M.\n• L tidak duduk di kursi paling ujung manapun.\n• O duduk di sebelah kanan N.\n\nPeserta yang duduk di kursi nomor 1 dan nomor 4 secara berturut-turut adalah...',
+    options: ['N dan L', 'L dan N', 'O dan L', 'K dan L', 'N dan O'],
+    correctIndex: 0,
+    explanation:
+      'Kursi 3 = M, dan K di sebelah kiri M → kursi 2 = K. Tersisa kursi {1, 4, 5} untuk L, N, dan O. Karena L bukan di ujung (1 atau 5), maka L pasti di kursi 4. Sisa kursi 1 dan 5 diisi N dan O dengan O di kanan N, sehingga kursi 1 = N dan kursi 5 = O. Jadi kursi 1 dan 4 adalah N dan L.',
+    tip: 'Kunci kursi tengah (3) dan posisi relatif langsung (K = 2), lalu isi syarat pembatas ujung (L bukan 1/5).'
+  },
+  {
+    id: 'fr-tiu-10',
+    subtest: 'TIU',
+    topic: 'Verbal - Silogisme',
+    difficulty: 'FR / HOTS',
+    question:
+      'Semua berkas yang lolos pemeriksaan awal diteruskan ke tim verifikasi lapangan.\nSebagian proposal bantuan desa lolos pemeriksaan awal.\n\nSimpulan yang sah adalah...',
+    options: [
+      'Semua proposal bantuan desa diteruskan ke tim verifikasi lapangan',
+      'Sebagian proposal bantuan desa diteruskan ke tim verifikasi lapangan',
+      'Semua berkas yang diteruskan ke tim verifikasi lapangan adalah proposal bantuan desa',
+      'Tidak ada proposal bantuan desa yang lolos pemeriksaan awal',
+      'Sebagian tim verifikasi lapangan tidak menerima berkas pemeriksaan awal'
+    ],
+    correctIndex: 1,
+    explanation:
+      'Jika semua P adalah V, dan sebagian B adalah P, maka simpulan logis yang pasti benar adalah sebagian B adalah V (sebagian proposal bantuan desa diteruskan ke tim verifikasi lapangan).',
+    tip: 'Irisan "semua P → V" dan "sebagian B adalah P" selalu menyimpulkan "sebagian B → V".'
+  },
+
+  // --- 5 SOAL TKP FR TAMBAHAN ---
+  {
+    id: 'fr-tkp-06',
+    subtest: 'TKP',
+    topic: 'Pelayanan Publik',
+    difficulty: 'FR / HOTS',
+    question:
+      'Setelah aplikasi layanan daring diperbarui semalam, banyak warga di ruang tunggu kebingungan karena letak tombol unggah dokumen berpindah dari versi lama. Sikap terbaik Anda sebagai petugas layanan hari itu adalah...',
+    options: [
+      'Menyuruh warga mencari tombolnya sendiri karena semua petunjuk sudah ada di layar',
+      'Bersikap ramah mendampingi warga yang bingung, membuat penunjuk langkah cepat di papan ruang tunggu, dan mengusulkan panduan singkat bergambar pada beranda aplikasi',
+      'Meminta tim TI mengembalikan aplikasi ke versi lama saja hari itu juga',
+      'Mengeluhkan pembaruan aplikasi yang mendadak kepada para pemohon di loket',
+      'Melayani warga yang sudah mahir saja terlebih dahulu'
+    ],
+    scores: [2, 5, 3, 1, 4],
+    explanation:
+      'Perubahan antarmuka sistem harus diimbangi pendampingan aktif di lapangan dan penyediaan panduan visual cepat agar kepuasan serta kecepatan layanan publik tetap terjaga (poin 5).',
+    tip: 'Saat sistem berubah tampilan, bantu pengguna langsung + siapkan panduan visual singkat.'
+  },
+  {
+    id: 'fr-tkp-07',
+    subtest: 'TKP',
+    topic: 'Sosial Budaya',
+    difficulty: 'FR / HOTS',
+    question:
+      'Seorang rekan kerja baru kembali bertugas setelah menjalani cuti melahirkan dan urusan adat keluarga di daerah asalnya selama beberapa bulan, sehingga ia tertinggal banyak pembaruan SOP serta agenda tim. Sebagai rekan seruangan, sikap Anda adalah...',
+    options: [
+      'Membiarkannya membaca ratusan surat edaran sendiri dari awal tanpa bantuan',
+      'Menyambutnya hangat, merangkumkan perubahan SOP penting yang terjadi selama ia cuti, dan mengajaknya berdiskusi santai agar ritme kerjanya kembali nyaman',
+      'Menyindirnya karena terlalu lama mengambil cuti saat beban kerja tim meningkat',
+      'Memintanya langsung memegang seluruh pekerjaan baru yang belum ia pahami tanpa pengarahan',
+      'Menjaga jarak karena khawatir ia belum fokus bekerja kembali'
+    ],
+    scores: [3, 5, 1, 2, 4],
+    explanation:
+      'Empati sosial dan budaya kerja inklusif mendukung rekan yang kembali dari cuti keluarga/adat agar cepat berintegrasi kembali secara bermartabat dan produktif (poin 5).',
+    tip: 'Bantu rekan yang baru kembali dari cuti dengan rangkuman informasi dan sambutan hangat.'
+  },
+  {
+    id: 'fr-tkp-08',
+    subtest: 'TKP',
+    topic: 'Profesionalisme',
+    difficulty: 'FR / HOTS',
+    question:
+      'Menjelang penutupan tahun anggaran, Anda ditugaskan memeriksa kelengkapan 60 bundel dokumen pencairan kegiatan dalam waktu dua hari. Sebagian rekan menyarankan cukup mengecek halaman depan dan tanda tangan akhirnya saja supaya cepat selesai. Sikap profesional Anda adalah...',
+    options: [
+      'Mengikuti saran rekan memeriksa halaman depan saja agar cepat pulang',
+      'Menyusun daftar periksa (checklist) item krusial secara sistematis, mengatur fokus kerja berjadwal, dan memeriksa seluruh komponen penting setiap bundel tanpa memotong standar verifikasi',
+      'Memeriksa secara acak 10 bundel saja lalu menyamaratakan hasilnya untuk semua bundel',
+      'Menolak tugas verifikasi dengan alasan jumlah bundel terlalu banyak untuk dua hari',
+      'Meminta pemilik dokumen menanggung risiko kesalahan sendiri secara lisan tanpa memeriksa isi'
+    ],
+    scores: [2, 5, 1, 3, 4],
+    explanation:
+      'Profesionalisme menjaga kualitas akuntabilitas dengan manajemen kerja sistematis (*checklist*), bukan mengorbankan ketelitian verifikasi keuangan negara (poin 5).',
+    tip: 'Atasi beban pemeriksaan dokumen padat dengan checklist sistematis, jangan potong standar verifikasi!'
+  },
+  {
+    id: 'fr-tkp-09',
+    subtest: 'TKP',
+    topic: 'TIK',
+    difficulty: 'FR / HOTS',
+    question:
+      'Dalam tim kerja jarak jauh lintas unit, file notula rapat dan daftar tindak lanjut sering tercecer di berbagai grup chat sehingga anggota tim kerap memakai versi dokumen yang keliru. Solusi TIK paling tepat yang Anda terapkan adalah...',
+    options: [
+      'Membuat grup WhatsApp baru lagi setiap kali ada satu rapat tambahan',
+      'Membangun folder repositori kerja bersama dengan penamaan versi berurutan, ringkasan daftar tindak lanjut daring, serta pengaturan hak akses sesuai peran anggota tim',
+      'Mengirimkan ulang seluruh lampiran besar berkali-kali lewat pesan pribadi ke tiap anggota',
+      'Menyimpan notula di komputer pribadi saja dan membacakannya bila ada yang bertanya',
+      'Menghapus seluruh catatan rapat lama agar ruang chat terlihat bersih'
+    ],
+    scores: [1, 5, 3, 2, 4],
+    explanation:
+      'Tata kelola kolaborasi digital yang baik menyediakan sumber kebenaran tunggal (*single source of truth*) lewat folder terstruktur, kontrol versi, dan hak akses terkelola (poin 5).',
+    tip: 'Selesaikan kekacauan versi dokumen tim dengan repositori bersama + penamaan versi + hak akses peran.'
+  },
+  {
+    id: 'fr-tkp-10',
+    subtest: 'TKP',
+    topic: 'Anti Radikalisme',
+    difficulty: 'FR / HOTS',
+    question:
+      'Saat bertugas sebagai pengelola media sosial resmi instansi, Anda mendapati seorang pengguna menuliskan komentar berisi ujaran kebencian terhadap suku dan agama tertentu serta ajakan memusuhi kelompok tersebut di kolom komentar unggahan informasi layanan publik. Tindakan paling tepat adalah...',
+    options: [
+      'Membiarkan komentar tersebut tetap terpampang selamanya dengan alasan kebebasan berpendapat',
+      'Mendokumentasikan tangkapan layar sebagai arsip log, menyembunyikan/menghapus komentar sesuai pedoman moderasi ruang publik instansi, meneruskan indikasi ancaman serius ke pimpinan/berwenang, dan menjaga kolom komentar tetap sejuk',
+      'Membalas komentar tersebut dengan kata-kata kasar dan ancaman dari akun resmi instansi',
+      'Menutup akun media sosial resmi instansi secara permanen',
+      'Menyebarkan identitas komentator ke akun pribadi Anda untuk memicu perundungan balik'
+    ],
+    scores: [2, 5, 3, 1, 4],
+    explanation:
+      'Ruang digital resmi instansi negara harus bebas dari ujaran kebencian SARA dan propaganda kebencian. Moderasi terukur sesuai SOP disertai pencatatan bukti menjaga etika layanan publik sekaligus kewaspadaan hukum (poin 5).',
+    tip: 'Moderasi akun resmi: dokumentasikan bukti → hapus/sembunyikan ujaran kebencian SARA sesuai SOP → eskalasi bila ada ancaman.'
   }
 ];

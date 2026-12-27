@@ -101,7 +101,7 @@
     },
     {
       q: 'Apakah soal HOTS dan FR selalu diperbarui dan mencakup soal Figural?',
-      a: 'Ya. Bank soal mencakup 125 soal terstruktur termasuk 15 soal HOTS & FR terbaru (deret bertingkat, perbandingan berbalik nilai, analogi fungsi, studi kasus Pancasila, serta dilema ASN) ditambah 5 soal Figural SVG interaktif (serial, ketidaksamaan, analogi gambar, dan pencerminan).'
+      a: 'Ya. Bank soal kini berisi 250 soal terstruktur (70 TWK, 80 TIU, 100 TKP) termasuk 30 soal FR & HOTS terbaru, 10 soal Figural SVG interaktif (serial, ketidaksamaan, analogi gambar, pencerminan, rotasi), serta mode Tryout Acak Dinamis agar Anda bisa terus mencoba set soal baru.'
     },
     {
       q: 'Apakah progres latihan, bookmark, dan riwayat nilai saya aman tersimpan?',
@@ -110,11 +110,11 @@
   ];
 
   function renderSamplerCard(samplerState) {
-    const samplerIds = window.CPNS_SAMPLER_IDS || [];
+    const sState = samplerState || { index: 0, answers: {}, submitted: false, questionIds: window.CPNS_SAMPLER_IDS || [] };
+    const samplerIds = (sState.questionIds && sState.questionIds.length ? sState.questionIds : window.CPNS_SAMPLER_IDS) || [];
     const qs = samplerIds.map((id) => window.CPNS_QUESTION_MAP[id]).filter(Boolean);
     if (qs.length === 0) return '';
 
-    const sState = samplerState || { index: 0, answers: {}, submitted: false };
     const total = qs.length;
     const answeredCount = qs.filter((q) => typeof sState.answers[q.id] === 'number').length;
 
@@ -175,7 +175,8 @@
             <h3>Skor Simulasi Cepat: ${earned} / ${maxPts} Poin (${pct}%)</h3>
             <p>${answeredCount} dari ${total} soal terjawab. Pelajari pembahasan singkat di bawah ini sebelum masuk ke Try Out Full-Scale 110 soal.</p>
             <div class="sampler-result-actions">
-              <button type="button" class="btn btn-outline" data-action="sampler-reset">Ulangi Simulasi</button>
+              <button type="button" class="btn btn-outline" data-action="sampler-reset">Ulangi Soal Ini</button>
+              <button type="button" class="btn btn-violet" data-action="sampler-shuffle">Acak 5 Soal Baru</button>
               <button type="button" class="btn btn-primary" data-action="open-lobby" data-package-id="to-153">Ikut Try Out Lengkap (110 Soal) →</button>
             </div>
           </div>
@@ -212,8 +213,8 @@
     return `
       <div class="sampler-card">
         <div class="sampler-top-meta">
-          <span>Soal <strong>${idx + 1}</strong> dari ${total}</span>
-          <span><strong>${answeredCount}</strong> terjawab</span>
+          <span>Soal <strong>${idx + 1}</strong> dari ${total} • <strong>${answeredCount}</strong> terjawab</span>
+          <button type="button" class="btn-icon-text" data-action="sampler-shuffle" title="Ganti dengan 5 soal baru secara acak">Acak 5 Soal Baru</button>
         </div>
         <div class="sampler-progress-track">
           <div class="sampler-progress-fill" style="width:${progressPct}%"></div>
@@ -353,6 +354,8 @@
     const twkBankCount = window.CPNS_QUESTIONS.filter((q) => q.subtest === 'TWK').length;
     const tiuBankCount = window.CPNS_QUESTIONS.filter((q) => q.subtest === 'TIU').length;
     const tkpBankCount = window.CPNS_QUESTIONS.filter((q) => q.subtest === 'TKP').length;
+    const seenCount = window.CPNS_ENGINE.getSeenQuestionIds(state.history).size;
+    const seenPct = totalBankCount > 0 ? Math.round((seenCount / totalBankCount) * 100) : 0;
 
     const topicSelectHtml = [
       `<option value="ALL"${practiceConfig.topic === 'ALL' ? ' selected' : ''}>Semua Topik (${subtestVal === 'ALL' ? `${totalBankCount} soal tersedia` : subtestVal})</option>`,
@@ -402,12 +405,12 @@
           </div>
           <div class="hero-stats-strip">
             <div class="hero-stat-item">
-              <strong>${totalBankCount} Soal</strong>
-              <span>HOTS, FR &amp; Figural</span>
+              <strong>${totalBankCount} Soal Unik</strong>
+              <span>70 TWK · 80 TIU · 100 TKP</span>
             </div>
             <div class="hero-stat-item">
-              <strong>4 Paket CAT</strong>
-              <span>Batch 1, Bundle &amp; Mini</span>
+              <strong>6 Paket CAT</strong>
+              <span>Batch 1, Batch 2 &amp; Acak Pintar</span>
             </div>
             <div class="hero-stat-item">
               <strong>65 · 80 · 166</strong>
@@ -445,6 +448,15 @@
           </div>
 
           <div class="readiness-bars">
+            <div class="mini-bar-row">
+              <div class="mini-bar-meta">
+                <span>Cakupan Bank Soal</span>
+                <strong>${seenCount}/${totalBankCount} (${seenPct}%)</strong>
+              </div>
+              <div class="mini-bar-track">
+                <div class="mini-bar-fill fill-coverage" style="width: ${seenPct}%"></div>
+              </div>
+            </div>
             ${['TWK', 'TIU', 'TKP']
               .map((st) => {
                 const p = stats.subtestPct[st];
@@ -555,6 +567,8 @@
                 <option value="5"${practiceConfig.count === '5' ? ' selected' : ''}>5 Soal (Kilat)</option>
                 <option value="10"${practiceConfig.count === '10' ? ' selected' : ''}>10 Soal</option>
                 <option value="15"${practiceConfig.count === '15' ? ' selected' : ''}>15 Soal</option>
+                <option value="25"${practiceConfig.count === '25' ? ' selected' : ''}>25 Soal</option>
+                <option value="40"${practiceConfig.count === '40' ? ' selected' : ''}>40 Soal</option>
                 <option value="ALL"${practiceConfig.count === 'ALL' ? ' selected' : ''}>Semua Soal Tersedia</option>
               </select>
             </div>
@@ -566,6 +580,11 @@
                 <option value="ujian"${practiceConfig.mode === 'ujian' ? ' selected' : ''}>Mode Ujian (Timer &amp; Skor Akhir)</option>
               </select>
             </div>
+
+            <label class="checkbox-inline builder-span">
+              <input type="checkbox" id="prac-unseen"${practiceConfig.prioritizeUnseen !== false ? ' checked' : ''}>
+              <span>Prioritaskan soal yang belum pernah saya kerjakan</span>
+            </label>
 
             <label class="checkbox-inline builder-span">
               <input type="checkbox" id="prac-shuffle"${practiceConfig.shuffle ? ' checked' : ''}>
@@ -686,6 +705,7 @@
               </div>
             </div>
             ${th.cumulative !== null ? `<p class="cumulative-callout">Syarat Kumulatif Total Jalur ${esc(meta.jalur.label)}: Minimal <strong>${th.cumulative}</strong> dari ${meta.max.total} poin.</p>` : ''}
+            ${pkg.dynamicCounts ? `<p class="cumulative-callout">Mode <strong>Acak Pintar</strong>: Saat dimulai, sistem otomatis mengambil komposisi soal baru dari 250 bank soal dengan memprioritaskan soal yang belum pernah Anda coba.</p>` : ''}
           </div>
 
           <div class="lobby-section lobby-rules">

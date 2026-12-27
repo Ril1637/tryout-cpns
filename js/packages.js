@@ -5,8 +5,11 @@
 (function () {
   const allQuestions = [
     ...(window.CPNS_BANK_TWK || []),
+    ...(window.CPNS_BANK_TWK_2 || []),
     ...(window.CPNS_BANK_TIU || []),
+    ...(window.CPNS_BANK_TIU_2 || []),
     ...(window.CPNS_BANK_TKP || []),
+    ...(window.CPNS_BANK_TKP_2 || []),
     ...(window.CPNS_BANK_FR || [])
   ];
 
@@ -65,7 +68,16 @@
     return [...twkIds, ...tiuIds, ...tkpIds];
   }
 
-  function buildFullSkdIds() {
+  function shuffleLocal(arr) {
+    const copy = [...arr];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  function buildFullSkdBatch1Ids() {
     return [
       ...(window.CPNS_BANK_TWK || []),
       ...(window.CPNS_BANK_TIU || []),
@@ -73,8 +85,35 @@
     ].map((q) => q.id);
   }
 
+  function buildFullSkdBatch2Ids() {
+    return [
+      ...(window.CPNS_BANK_TWK_2 || []),
+      ...(window.CPNS_BANK_TIU_2 || []),
+      ...(window.CPNS_BANK_TKP_2 || [])
+    ].map((q) => q.id);
+  }
+
+  function buildMiniIds() {
+    // Default preview 30 soal (saat dimulai dengan mode acak pintar, mengambil 8 TWK, 10 TIU, 12 TKP)
+    const twkIds = [
+      'twk2-01', 'twk2-04', 'twk2-09', 'twk2-14',
+      'twk2-18', 'twk2-23', 'twk2-27', 'fr-twk-02'
+    ];
+    const tiuIds = [
+      'tiu2-01', 'tiu2-05', 'tiu2-10', 'tiu2-16',
+      'tiu2-20', 'tiu2-26', 'tiu2-28', 'tiu2-31',
+      'tiu2-33', 'fr-tiu-06'
+    ];
+    const tkpIds = [
+      'tkp2-01', 'tkp2-04', 'tkp2-10', 'tkp2-12',
+      'tkp2-17', 'tkp2-22', 'tkp2-24', 'tkp2-28',
+      'tkp2-30', 'tkp2-35', 'tkp2-38', 'fr-tkp-07'
+    ];
+    return [...twkIds, ...tiuIds, ...tkpIds];
+  }
+
   function buildBundleIds() {
-    // 18 TWK, 22 TIU, 20 TKP = 60 soal (memadukan 15 soal FR terbaru + 45 HOTS/Sedang pilihan)
+    // 18 TWK, 22 TIU, 20 TKP = 60 soal (gabungan FR terbaru + HOTS Batch 1 & Batch 2)
     const frTwk = pickIds('TWK', (q) => q.id.startsWith('fr-'));
     const extraTwk = pickIds('TWK', (q) => !q.id.startsWith('fr-') && (q.difficulty === 'HOTS' || q.difficulty === 'Sedang'), 18 - frTwk.length);
     const frTiu = pickIds('TIU', (q) => q.id.startsWith('fr-'));
@@ -85,50 +124,76 @@
   }
 
   function buildHotsIds() {
-    // 15 TWK, 15 TIU, 15 TKP = 45 soal HOTS & FR tingkat tinggi
+    // 16 TWK, 18 TIU, 16 TKP = 50 soal FR & HOTS tingkat tinggi
     const twk = [
       ...pickIds('TWK', (q) => q.id.startsWith('fr-')),
-      ...pickIds('TWK', (q) => !q.id.startsWith('fr-') && q.difficulty === 'HOTS', 10)
+      ...pickIds('TWK', (q) => !q.id.startsWith('fr-') && q.difficulty === 'HOTS', 6)
     ];
     const tiu = [
       ...pickIds('TIU', (q) => q.id.startsWith('fr-')),
-      'tiu-04', 'tiu-07', 'tiu-11', 'tiu-13', 'tiu-14',
-      'tiu-24', 'tiu-26', 'tiu-27', 'tiu-28', 'tiu-35'
+      ...pickIds('TIU', (q) => !q.id.startsWith('fr-') && q.difficulty === 'HOTS', 8)
     ];
     const tkp = [
       ...pickIds('TKP', (q) => q.id.startsWith('fr-')),
-      ...pickIds('TKP', (q) => !q.id.startsWith('fr-') && q.difficulty === 'HOTS', 10)
+      ...pickIds('TKP', (q) => !q.id.startsWith('fr-') && q.difficulty === 'HOTS', 6)
     ];
     return [...twk, ...tiu, ...tkp];
   }
 
   window.CPNS_PACKAGE_CATEGORIES = [
     { id: 'ALL', label: 'Semua Paket' },
-    { id: 'skd', label: 'SKD Full CAT' },
+    { id: 'skd', label: 'SKD Full CAT (110 Soal)' },
     { id: 'hots', label: 'HOTS & FR Terbaru' },
-    { id: 'mini', label: 'Mini Try Out' }
+    { id: 'mini', label: 'Mini & Acak Pintar' }
   ];
 
   window.CPNS_PACKAGES = [
     {
       id: 'to-153',
-      code: 'BATCH 1 • CAT BKN',
+      code: 'BATCH 1 • SET A',
       category: 'skd',
       title: 'Tryout CPNS Batch 1 — Full-Scale SKD 110 Soal',
-      subtitle: 'Simulasi CAT BKN lengkap 110 soal (30 TWK, 35 TIU, 45 TKP) berdurasi 100 menit sesuai kisi-kisi terbaru & ambang batas resmi.',
+      subtitle: 'Simulasi CAT BKN lengkap 110 soal Set A (30 TWK, 35 TIU, 45 TKP) berdurasi 100 menit sesuai kisi-kisi terbaru & ambang batas resmi.',
       badge: 'Best Seller',
       typeLabel: 'Try Out Online',
       accent: 'primary',
       durationMinutes: 100,
       isFullSkd: true,
-      questionIds: buildFullSkdIds()
+      questionIds: buildFullSkdBatch1Ids()
+    },
+    {
+      id: 'to-batch-2',
+      code: 'BATCH 2 • SET B',
+      category: 'skd',
+      title: 'Tryout CPNS Batch 2 — 110 Soal Baru Berbeda Total',
+      subtitle: 'Paket full-scale ke-2 berisi 110 soal baru yang seluruhnya berbeda dari Batch 1, termasuk 5 soal Figural SVG rotasi & pecahan juring.',
+      badge: 'Paket Baru',
+      typeLabel: 'Try Out Online',
+      accent: 'violet',
+      durationMinutes: 100,
+      isFullSkd: true,
+      questionIds: buildFullSkdBatch2Ids()
+    },
+    {
+      id: 'to-dynamic',
+      code: 'ACAK PINTAR',
+      category: 'skd',
+      title: 'Tryout SKD Acak Dinamis — 110 Soal Baru Setiap Sesi',
+      subtitle: 'Meracik 110 soal SKD (30 TWK, 35 TIU, 45 TKP) dari total 250 bank soal dengan memprioritaskan soal yang belum pernah Anda coba.',
+      badge: 'Selalu Segar',
+      typeLabel: 'Mode Tak Terbatas',
+      accent: 'emerald',
+      durationMinutes: 100,
+      isFullSkd: true,
+      dynamicCounts: { TWK: 30, TIU: 35, TKP: 45 },
+      questionIds: buildFullSkdBatch1Ids()
     },
     {
       id: 'to-bundle',
       code: 'BUNDLE 1 & 2',
       category: 'hots',
       title: 'Bundle Akselerasi Tryout — Soal HOTS & FR (60 Soal)',
-      subtitle: 'Paket gabungan 60 soal terkurasi (18 TWK, 22 TIU, 20 TKP) termasuk 15 soal FR terbaru untuk evaluasi cepat dan penguatan strategi.',
+      subtitle: 'Paket gabungan 60 soal terkurasi (18 TWK, 22 TIU, 20 TKP) termasuk soal FR terbaru untuk evaluasi cepat dan penguatan strategi.',
       badge: 'HOTS + FR',
       typeLabel: 'Try Out Online',
       accent: 'amber',
@@ -140,26 +205,27 @@
       id: 'to-155',
       code: 'BANK SOAL FR',
       category: 'hots',
-      title: 'Bank Soal HOTS & FR Pilihan — Penalaran Tinggi',
-      subtitle: '45 soal menantang (15 TWK, 15 TIU, 15 TKP) mencakup studi kasus Pancasila, deret bertingkat, figural SVG, dan dilema profesionalisme.',
-      badge: 'FR Terbaru',
+      title: 'Bank Soal HOTS & FR Pilihan — 50 Soal Penalaran',
+      subtitle: '50 soal menantang (16 TWK, 18 TIU, 16 TKP) berisi 30 soal FR terbaru dan 20 soal HOTS figural, analitis, serta dilema ASN.',
+      badge: '30 Soal FR',
       typeLabel: 'Latihan HOTS',
       accent: 'violet',
-      durationMinutes: 45,
+      durationMinutes: 48,
       isFullSkd: false,
       questionIds: buildHotsIds()
     },
     {
       id: 'to-154',
-      code: 'MINI TRYOUT',
+      code: 'MINI ACAK',
       category: 'mini',
-      title: 'Tryout Mini SKD — Uji Cepat Harian (30 Soal)',
-      subtitle: 'Simulasi proporsional 30 soal (8 TWK, 10 TIU, 12 TKP) berdurasi 28 menit untuk latihan konsisten di sela kesibukan.',
+      title: 'Tryout Mini SKD Acak — Uji Cepat 30 Soal',
+      subtitle: 'Simulasi cepat proporsional 30 soal (8 TWK, 10 TIU, 12 TKP) berdurasi 28 menit yang mengambil kombinasi acak baru di setiap percobaan.',
       badge: 'Gratis • Cepat',
-      typeLabel: 'Mini CAT',
-      accent: 'emerald',
+      typeLabel: 'Mini CAT Acak',
+      accent: 'primary',
       durationMinutes: 28,
       isFullSkd: false,
+      dynamicCounts: { TWK: 8, TIU: 10, TKP: 12 },
       questionIds: buildMiniIds()
     }
   ];
@@ -177,7 +243,8 @@
       'Figural - Serial Gambar',
       'Figural - Ketidaksamaan',
       'Figural - Analogi Gambar',
-      'Figural - Pencerminan'
+      'Figural - Pencerminan',
+      'Figural - Rotasi'
     ],
     TKP: [
       'Pelayanan Publik',
@@ -195,6 +262,44 @@
    * Jika paket parsial, dihitung proporsional dari rasio nilai ambang batas resmi terhadap skor maks resmi.
    */
   window.CPNS_ENGINE = {
+    getSeenQuestionIds(history) {
+      const seen = new Set();
+      (history || []).forEach((h) => {
+        Object.keys(h.answers || {}).forEach((id) => seen.add(id));
+      });
+      return seen;
+    },
+
+    pickSmartQuestions(countsBySubtest, seenSet) {
+      const result = [];
+      ['TWK', 'TIU', 'TKP'].forEach((st) => {
+        const needed = countsBySubtest[st] || 0;
+        if (needed <= 0) return;
+        const pool = allQuestions.filter((q) => q.subtest === st);
+        const unseen = shuffleLocal(pool.filter((q) => !seenSet || !seenSet.has(q.id)));
+        const seen = shuffleLocal(pool.filter((q) => seenSet && seenSet.has(q.id)));
+        const chosen = [...unseen, ...seen].slice(0, needed);
+        chosen.forEach((q) => result.push(q.id));
+      });
+      return result;
+    },
+
+    pickRandomSamplerIds(count, seenSet) {
+      // Ambil 5 soal seimbang (TWK + TIU + TKP) tanpa gambar SVG lebar agar rapi di kartu ringkas beranda
+      const pool = allQuestions.filter((q) => !q.svg && !q.options.some((o) => o && typeof o === 'object' && o.svg));
+      const twk = shuffleLocal(pool.filter((q) => q.subtest === 'TWK' && (!seenSet || !seenSet.has(q.id)))).concat(
+        shuffleLocal(pool.filter((q) => q.subtest === 'TWK' && seenSet && seenSet.has(q.id)))
+      );
+      const tiu = shuffleLocal(pool.filter((q) => q.subtest === 'TIU' && (!seenSet || !seenSet.has(q.id)))).concat(
+        shuffleLocal(pool.filter((q) => q.subtest === 'TIU' && seenSet && seenSet.has(q.id)))
+      );
+      const tkp = shuffleLocal(pool.filter((q) => q.subtest === 'TKP' && (!seenSet || !seenSet.has(q.id)))).concat(
+        shuffleLocal(pool.filter((q) => q.subtest === 'TKP' && seenSet && seenSet.has(q.id)))
+      );
+      const picked = [tiu[0], tiu[1], twk[0], tkp[0], twk[1] || tkp[1]].filter(Boolean);
+      return picked.slice(0, count || 5).map((q) => q.id);
+    },
+
     computePassingThresholds(questions, jalurId) {
       const counts = { TWK: 0, TIU: 0, TKP: 0 };
       questions.forEach((q) => {
