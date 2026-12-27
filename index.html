@@ -3,45 +3,53 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TryOut CPNS Indonesia — Simulasi CAT BKN SKD (TWK, TIU, TKP)</title>
+  <title>CPNS Studio — Bank Soal HOTS, FR &amp; Simulasi Try Out CAT SKD</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
   <header class="app-header" id="app-header">
     <div class="header-inner">
-      <button type="button" class="brand-lockup" data-nav-view="dashboard" aria-label="Kembali ke beranda TryOut CPNS">
+      <button type="button" class="brand-lockup" data-nav-view="dashboard" aria-label="Kembali ke beranda">
         <span class="brand-emblem" aria-hidden="true">
-          <svg viewBox="0 0 28 28" fill="none">
-            <rect width="28" height="28" rx="8" fill="url(#cpnsBrandGrad)"/>
-            <path d="M14 7L22 11L14 15L6 11L14 7Z" fill="#ffffff"/>
-            <path d="M9.5 13.4V17.5C9.5 19 11.5 20.5 14 20.5C16.5 20.5 18.5 19 18.5 17.5V13.4L14 15.6L9.5 13.4Z" fill="#dbeafe"/>
+          <svg viewBox="0 0 32 32" fill="none">
+            <rect width="32" height="32" rx="10" fill="url(#cpnsBrandGrad)"/>
+            <path d="M16 7.5L25 12L16 16.5L7 12L16 7.5Z" fill="#ffffff"/>
+            <path d="M11 14.8V19.6C11 21.4 13.2 23 16 23C18.8 23 21 21.4 21 19.6V14.8L16 17.3L11 14.8Z" fill="#fde68a"/>
             <defs>
-              <linearGradient id="cpnsBrandGrad" x1="0" y1="0" x2="28" y2="28" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#1d4ed8"/>
-                <stop offset="1" stop-color="#5e02f5"/>
+              <linearGradient id="cpnsBrandGrad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#c13383"/>
+                <stop offset="1" stop-color="#d9589e"/>
               </linearGradient>
             </defs>
           </svg>
         </span>
         <span class="brand-text">
-          <strong>TryOut CPNS Indonesia</strong>
-          <small>Simulasi CAT SKD Mandiri</small>
+          <strong>CPNS Studio</strong>
+          <small>Tryout &amp; Bank Soal HOTS/FR</small>
         </span>
       </button>
 
       <nav class="top-nav" aria-label="Navigasi utama">
-        <button type="button" class="nav-pill active" data-nav-view="dashboard">Paket Try Out</button>
-        <button type="button" class="nav-pill" data-nav-view="section-practice">Latihan Topik</button>
-        <button type="button" class="nav-pill" data-nav-view="history">Riwayat &amp; Progres</button>
+        <button type="button" class="nav-link active" data-nav-view="dashboard">Beranda</button>
+        <button type="button" class="nav-link" data-nav-view="section-sampler">Simulasi Cepat</button>
+        <button type="button" class="nav-link" data-nav-view="section-packages">Paket Belajar</button>
+        <button type="button" class="nav-link" data-nav-view="section-practice">Latihan Topik</button>
+        <button type="button" class="nav-link" data-nav-view="section-faq">FAQ</button>
+        <button type="button" class="nav-link" data-nav-view="history">Riwayat</button>
       </nav>
 
-      <button type="button" class="profile-chip" data-action="open-profile-modal" title="Atur profil dan jalur passing grade">
-        <span class="profile-avatar" aria-hidden="true">ASN</span>
-        <span id="header-profile-text">Pejuang ASN • Formasi Umum</span>
-      </button>
+      <div class="header-right-actions">
+        <button type="button" class="profile-chip" data-action="open-profile-modal" title="Atur profil dan jalur passing grade">
+          <span class="profile-avatar" aria-hidden="true">ASN</span>
+          <span id="header-profile-text">Pejuang ASN • Formasi Umum</span>
+        </button>
+        <button type="button" class="btn btn-primary btn-sm header-cta" data-action="open-lobby" data-package-id="to-153">
+          Mulai CAT
+        </button>
+      </div>
     </div>
   </header>
 
@@ -49,12 +57,38 @@
 
   <footer class="app-footer">
     <div class="footer-inner">
-      <div>
-        <strong>TryOut CPNS Indonesia — Latihan Mandiri CAT SKD</strong>
-        <p>Seluruh bank soal (110 soal TWK, TIU, TKP), skor ambang batas KemenPANRB, dan riwayat tersimpan lokal di browser Anda.</p>
+      <div class="footer-brand-col">
+        <div class="footer-brand-head">
+          <span class="footer-logo-badge">CPNS</span>
+          <strong>CPNS Studio — Tryout &amp; Bank Soal SKD</strong>
+        </div>
+        <p>Platform latihan mandiri persiapan seleksi CPNS sesuai kisi-kisi terbaru, soal HOTS, dan FR (TWK, TIU, TKP) dengan simulasi CAT terstandar.</p>
       </div>
-      <div class="footer-meta">
-        <span>Passing Grade Umum: TWK 65 • TIU 80 • TKP 166</span>
+
+      <div class="footer-links-col">
+        <h4>Menu</h4>
+        <ul>
+          <li><button type="button" data-nav-view="dashboard">Beranda</button></li>
+          <li><button type="button" data-nav-view="section-sampler">Coba Simulasi 5 Soal</button></li>
+          <li><button type="button" data-nav-view="section-packages">Paket Try Out</button></li>
+          <li><button type="button" data-nav-view="history">Riwayat &amp; Progres</button></li>
+        </ul>
+      </div>
+
+      <div class="footer-links-col">
+        <h4>Subtes SKD</h4>
+        <ul>
+          <li><span>TWK (Ambang Batas: 65)</span></li>
+          <li><span>TIU (Ambang Batas: 80)</span></li>
+          <li><span>TKP (Ambang Batas: 166)</span></li>
+          <li><span>125 Soal + Pembahasan Lengkap</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-bottom-inner">
+        <span>Latihan Mandiri CAT SKD CPNS — Seluruh progres tersimpan lokal di browser Anda.</span>
+        <span>Standar KemenPANRB • TWK 30 • TIU 35 • TKP 45</span>
       </div>
     </div>
   </footer>
@@ -65,6 +99,7 @@
   <script src="js/data-twk.js"></script>
   <script src="js/data-tiu.js"></script>
   <script src="js/data-tkp.js"></script>
+  <script src="js/data-fr.js"></script>
   <script src="js/packages.js"></script>
   <script src="js/storage.js"></script>
   <script src="js/views.js"></script>

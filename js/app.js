@@ -20,6 +20,14 @@
     reviewFilter: 'ALL',
     examNavFilter: 'ALL',
     navDrawerOpen: false,
+    pkgCategory: 'ALL',
+    pkgSearch: '',
+    openFaqIndex: 0,
+    sampler: {
+      index: 0,
+      answers: {},
+      submitted: false
+    },
     practiceConfig: {
       subtest: 'ALL',
       topic: 'ALL',
@@ -371,7 +379,7 @@
       const attempt = (appState.history || []).find((a) => a.id === ui.resultAttemptId) || appState.history[0];
       if (!attempt) {
         ui.view = 'dashboard';
-        els.mainContainer.innerHTML = V.renderDashboard(appState, ui.practiceConfig);
+        els.mainContainer.innerHTML = V.renderDashboard(appState, ui.practiceConfig, ui);
       } else {
         els.mainContainer.innerHTML = V.renderResult(attempt, appState);
       }
@@ -386,7 +394,7 @@
     } else if (ui.view === 'history') {
       els.mainContainer.innerHTML = V.renderHistory(appState);
     } else {
-      els.mainContainer.innerHTML = V.renderDashboard(appState, ui.practiceConfig);
+      els.mainContainer.innerHTML = V.renderDashboard(appState, ui.practiceConfig, ui);
     }
   }
 
@@ -637,6 +645,63 @@
       case 'reset-all-data':
         openResetConfirmModal();
         break;
+      case 'scroll-to': {
+        const targetId = actionEl.getAttribute('data-target');
+        const el = targetId && document.getElementById(targetId);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+        break;
+      }
+      case 'set-pkg-category':
+        ui.pkgCategory = actionEl.getAttribute('data-category') || 'ALL';
+        render();
+        break;
+      case 'toggle-faq': {
+        const idx = parseInt(actionEl.getAttribute('data-faq-index'), 10);
+        ui.openFaqIndex = ui.openFaqIndex === idx ? -1 : idx;
+        render();
+        break;
+      }
+      case 'sampler-select': {
+        const ids = window.CPNS_SAMPLER_IDS || [];
+        const qId = ids[ui.sampler.index];
+        const optIdx = parseInt(actionEl.getAttribute('data-option-index'), 10);
+        if (qId && !Number.isNaN(optIdx)) {
+          ui.sampler.answers[qId] = optIdx;
+          render();
+        }
+        break;
+      }
+      case 'sampler-prev':
+        if (ui.sampler.index > 0) {
+          ui.sampler.index -= 1;
+          render();
+        }
+        break;
+      case 'sampler-next': {
+        const total = (window.CPNS_SAMPLER_IDS || []).length;
+        if (ui.sampler.index < total - 1) {
+          ui.sampler.index += 1;
+          render();
+        }
+        break;
+      }
+      case 'sampler-jump': {
+        const idx = parseInt(actionEl.getAttribute('data-index'), 10);
+        const total = (window.CPNS_SAMPLER_IDS || []).length;
+        if (!Number.isNaN(idx) && idx >= 0 && idx < total) {
+          ui.sampler.index = idx;
+          render();
+        }
+        break;
+      }
+      case 'sampler-submit':
+        ui.sampler.submitted = true;
+        render();
+        break;
+      case 'sampler-reset':
+        ui.sampler = { index: 0, answers: {}, submitted: false };
+        render();
+        break;
       case 'confirm-reset-all':
         stopTimer();
         appState = resetAll();
@@ -660,12 +725,12 @@
     const navBtn = e.target.closest('[data-nav-view]');
     if (navBtn) {
       const viewTarget = navBtn.getAttribute('data-nav-view');
-      if (viewTarget === 'section-practice') {
+      if (viewTarget && viewTarget.startsWith('section-')) {
         if (ui.view !== 'dashboard') {
           ui.view = 'dashboard';
           render();
         }
-        const targetEl = document.getElementById('section-practice');
+        const targetEl = document.getElementById(viewTarget);
         if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth' });
         return;
       }
@@ -676,6 +741,16 @@
     const actionEl = e.target.closest('[data-action]');
     if (actionEl && !actionEl.disabled) {
       handleActionClick(actionEl);
+    }
+  });
+
+  document.addEventListener('input', (e) => {
+    if (e.target.id === 'pkg-search-input') {
+      ui.pkgSearch = e.target.value;
+      const grid = document.getElementById('packages-grid-container');
+      if (grid) {
+        grid.innerHTML = V.renderPackagesGrid(appState, ui);
+      }
     }
   });
 

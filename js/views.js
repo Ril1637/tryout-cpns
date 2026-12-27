@@ -90,10 +90,230 @@
     };
   }
 
-  function renderDashboard(state, practiceConfig) {
+  const FAQ_ITEMS = [
+    {
+      q: 'Bagaimana format dan aturan Passing Grade SKD CPNS di aplikasi ini?',
+      a: 'Paket Tryout Batch 1 (110 soal) mengikuti ketentuan resmi SKD CPNS: 30 soal TWK (maks 150, ambang batas 65), 35 soal TIU (maks 175, ambang batas 80), dan 45 soal TKP (maks 225, bobot gradasi 1–5, ambang batas 166) dengan durasi 100 menit. Anda juga dapat memilih jalur Cumlaude atau Afirmasi di lobi ujian.'
+    },
+    {
+      q: 'Apa perbedaan Simulasi Cepat 5 Soal, Mode Belajar, dan Mode Ujian CAT?',
+      a: 'Simulasi Cepat 5 Soal di beranda cocok untuk pemanasan instan langsung dengan pembahasan. Mode Belajar pada Latihan Topik langsung menampilkan kunci jawaban, poin TKP, dan trik cepat setiap kali Anda memilih opsi. Mode Ujian CAT menggunakan hitung mundur resmi, panel navigator 1–110, tombol Ragu-ragu, dan skor akhir setelah dikumpulkan.'
+    },
+    {
+      q: 'Apakah soal HOTS dan FR selalu diperbarui dan mencakup soal Figural?',
+      a: 'Ya. Bank soal mencakup 125 soal terstruktur termasuk 15 soal HOTS & FR terbaru (deret bertingkat, perbandingan berbalik nilai, analogi fungsi, studi kasus Pancasila, serta dilema ASN) ditambah 5 soal Figural SVG interaktif (serial, ketidaksamaan, analogi gambar, dan pencerminan).'
+    },
+    {
+      q: 'Apakah progres latihan, bookmark, dan riwayat nilai saya aman tersimpan?',
+      a: 'Seluruh riwayat skor, grafik perkembangan, bookmark, dan antrean soal salah tersimpan otomatis di browser Anda (localStorage). Pada menu Riwayat, Anda juga bisa mengekspor cadangan ke berkas .json dan mengimpornya kembali kapan saja.'
+    }
+  ];
+
+  function renderSamplerCard(samplerState) {
+    const samplerIds = window.CPNS_SAMPLER_IDS || [];
+    const qs = samplerIds.map((id) => window.CPNS_QUESTION_MAP[id]).filter(Boolean);
+    if (qs.length === 0) return '';
+
+    const sState = samplerState || { index: 0, answers: {}, submitted: false };
+    const total = qs.length;
+    const answeredCount = qs.filter((q) => typeof sState.answers[q.id] === 'number').length;
+
+    if (sState.submitted) {
+      let earned = 0;
+      const maxPts = total * 5;
+      const breakdownHtml = qs
+        .map((q, idx) => {
+          const chosen = sState.answers[q.id];
+          const hasAns = typeof chosen === 'number';
+          let pts = 0;
+          let statusLabel = 'Tidak Dijawab (0 Poin)';
+          let tone = 'rev-empty';
+          let keyInfo = '';
+
+          if (q.subtest === 'TKP') {
+            pts = hasAns ? q.scores[chosen] || 0 : 0;
+            earned += pts;
+            const bestIdx = q.scores.indexOf(5);
+            statusLabel = hasAns ? `Pilihan ${LETTERS[chosen]} (+${pts} Poin)` : 'Kosong (0 Poin)';
+            tone = pts === 5 ? 'status-good' : pts >= 3 ? 'status-mid' : 'status-bad';
+            keyInfo = `Opsi Poin 5: ${LETTERS[bestIdx]}`;
+          } else {
+            const isOk = hasAns && chosen === q.correctIndex;
+            pts = isOk ? 5 : 0;
+            earned += pts;
+            statusLabel = !hasAns
+              ? 'Tidak Dijawab (0 Poin)'
+              : isOk
+                ? `✓ Benar — ${LETTERS[chosen]} (+5 Poin)`
+                : `✕ Salah — Anda pilih ${LETTERS[chosen]}`;
+            tone = isOk ? 'status-good' : hasAns ? 'status-bad' : 'status-empty';
+            keyInfo = `Kunci: ${LETTERS[q.correctIndex]}`;
+          }
+
+          return `<article class="sampler-review-item">
+            <div class="sampler-review-head">
+              <div>
+                <span class="subtest-pill ${subtestBadgeClass(q.subtest)}">${q.subtest} · ${esc(q.topic)}</span>
+                <strong>Soal ${idx + 1}</strong>
+              </div>
+              <span class="sampler-res-pill ${tone}">${statusLabel} • ${keyInfo}</span>
+            </div>
+            <p class="sampler-review-q">${formatQuestionText(q.question)}</p>
+            <div class="sampler-review-exp">
+              <strong>Pembahasan:</strong> ${esc(q.explanation)}
+              ${q.tip ? `<div class="sampler-tip"><strong>Trik Cepat:</strong> ${esc(q.tip)}</div>` : ''}
+            </div>
+          </article>`;
+        })
+        .join('');
+
+      const pct = Math.round((earned / maxPts) * 100);
+      return `
+        <div class="sampler-card">
+          <div class="sampler-score-summary">
+            <span class="sampler-score-badge">${pct >= 75 ? 'Hasil Mantap!' : 'Terus Berlatih!'}</span>
+            <h3>Skor Simulasi Cepat: ${earned} / ${maxPts} Poin (${pct}%)</h3>
+            <p>${answeredCount} dari ${total} soal terjawab. Pelajari pembahasan singkat di bawah ini sebelum masuk ke Try Out Full-Scale 110 soal.</p>
+            <div class="sampler-result-actions">
+              <button type="button" class="btn btn-outline" data-action="sampler-reset">Ulangi Simulasi</button>
+              <button type="button" class="btn btn-primary" data-action="open-lobby" data-package-id="to-153">Ikut Try Out Lengkap (110 Soal) →</button>
+            </div>
+          </div>
+          <div class="sampler-review-list">
+            <h4 class="sampler-review-title">Pembahasan Jawaban</h4>
+            ${breakdownHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    const idx = Math.min(Math.max(0, sState.index || 0), total - 1);
+    const q = qs[idx];
+    const chosen = sState.answers[q.id];
+    const progressPct = Math.round(((idx + 1) / total) * 100);
+
+    const optionsHtml = q.options
+      .map((opt, optIdx) => {
+        const sel = chosen === optIdx;
+        return `<button type="button" class="sampler-opt${sel ? ' selected' : ''}" data-action="sampler-select" data-option-index="${optIdx}">
+          <span class="sampler-opt-key">${LETTERS[optIdx]}</span>
+          <span class="sampler-opt-text">${esc(opt)}</span>
+        </button>`;
+      })
+      .join('');
+
+    const dotsHtml = qs
+      .map((item, dIdx) => {
+        const isDone = typeof sState.answers[item.id] === 'number';
+        return `<button type="button" class="sampler-dot${dIdx === idx ? ' current' : ''}${isDone ? ' done' : ''}" data-action="sampler-jump" data-index="${dIdx}" aria-label="Soal ${dIdx + 1}"></button>`;
+      })
+      .join('');
+
+    return `
+      <div class="sampler-card">
+        <div class="sampler-top-meta">
+          <span>Soal <strong>${idx + 1}</strong> dari ${total}</span>
+          <span><strong>${answeredCount}</strong> terjawab</span>
+        </div>
+        <div class="sampler-progress-track">
+          <div class="sampler-progress-fill" style="width:${progressPct}%"></div>
+        </div>
+
+        <div class="sampler-tags">
+          <span class="subtest-pill ${subtestBadgeClass(q.subtest)}">${q.subtest} · ${esc(q.topic)}</span>
+          <span class="fr-pill">${esc(q.difficulty)}</span>
+        </div>
+
+        <p class="sampler-question">${formatQuestionText(q.question)}</p>
+
+        <div class="sampler-options">${optionsHtml}</div>
+
+        <div class="sampler-footer">
+          <button type="button" class="btn btn-outline btn-sm" data-action="sampler-prev"${idx === 0 ? ' disabled' : ''}>
+            ← Sebelumnya
+          </button>
+          <div class="sampler-dots">${dotsHtml}</div>
+          ${
+            idx < total - 1
+              ? `<button type="button" class="btn btn-primary btn-sm" data-action="sampler-next">Selanjutnya →</button>`
+              : `<button type="button" class="btn btn-primary btn-sm" data-action="sampler-submit">Lihat Nilai →</button>`
+          }
+        </div>
+      </div>
+    `;
+  }
+
+  function renderPackagesGrid(state, uiState) {
+    const activeCat = (uiState && uiState.pkgCategory) || 'ALL';
+    const search = ((uiState && uiState.pkgSearch) || '').trim().toLowerCase();
+
+    const filtered = window.CPNS_PACKAGES.filter((pkg) => {
+      if (activeCat !== 'ALL' && pkg.category !== activeCat) return false;
+      if (search) {
+        const hay = `${pkg.title} ${pkg.subtitle} ${pkg.code} ${pkg.badge}`.toLowerCase();
+        if (!hay.includes(search)) return false;
+      }
+      return true;
+    });
+
+    if (filtered.length === 0) {
+      return `<div class="empty-state-card"><h3>Tidak ada paket yang cocok</h3><p>Coba kata kunci lain atau pilih kategori "Semua Paket".</p></div>`;
+    }
+
+    return filtered
+      .map((pkg) => {
+        const qs = pkg.questionIds.map((id) => window.CPNS_QUESTION_MAP[id]).filter(Boolean);
+        const counts = { TWK: 0, TIU: 0, TKP: 0 };
+        qs.forEach((q) => {
+          counts[q.subtest] += 1;
+        });
+        const lastAttempt = (state.history || []).find((h) => h.packageId === pkg.id);
+        const lastBadge = lastAttempt
+          ? `<div class="pkg-last-score ${lastAttempt.evaluation.passed ? 'pass' : 'fail'}">
+               Skor Terakhir: <strong>${lastAttempt.evaluation.totalScore}</strong>/${lastAttempt.evaluation.totalMax}
+               (${lastAttempt.evaluation.passed ? 'Lulus PG' : 'Belum PG'})
+             </div>`
+          : `<div class="pkg-last-score neutral">Gratis Akses • Belum Dikerjakan</div>`;
+
+        return `<article class="package-card accent-${esc(pkg.accent)}">
+          <div class="package-visual visual-${esc(pkg.accent)}">
+            <div class="package-visual-badges">
+              <span class="type-pill">${esc(pkg.typeLabel || 'Try Out Online')}</span>
+              <span class="bestseller-pill">★ ${esc(pkg.badge)}</span>
+            </div>
+            <div class="package-visual-main">
+              <span class="package-code-light">${esc(pkg.code)}</span>
+              <strong>${qs.length} Soal • ${pkg.durationMinutes} Menit</strong>
+            </div>
+          </div>
+          <div class="package-body">
+            <h3>${esc(pkg.title)}</h3>
+            <p class="package-desc">${esc(pkg.subtitle)}</p>
+            <div class="package-chips">
+              <span class="chip">TWK ${counts.TWK}</span>
+              <span class="chip">TIU ${counts.TIU}</span>
+              <span class="chip">TKP ${counts.TKP}</span>
+              <span class="chip">Pembahasan + PG</span>
+            </div>
+            <div class="package-card-footer">
+              ${lastBadge}
+              <button type="button" class="btn btn-primary btn-block" data-action="open-lobby" data-package-id="${esc(pkg.id)}">
+                Buka Lobby &amp; Mulai Try Out →
+              </button>
+            </div>
+          </div>
+        </article>`;
+      })
+      .join('');
+  }
+
+  function renderDashboard(state, practiceConfig, uiState) {
     const stats = computeAggregateStats(state);
     const jalur = window.CPNS_JALUR_PROFILES[state.profile.jalur] || window.CPNS_JALUR_PROFILES.umum;
     const active = state.activeSession;
+    const activeCat = (uiState && uiState.pkgCategory) || 'ALL';
+    const pkgSearch = (uiState && uiState.pkgSearch) || '';
+    const openFaq = uiState && typeof uiState.openFaqIndex === 'number' ? uiState.openFaqIndex : 0;
 
     const activeBanner = active
       ? `<div class="resume-banner" role="region" aria-label="Sesi berjalan">
@@ -111,40 +331,13 @@
         </div>`
       : '';
 
-    const packagesHtml = window.CPNS_PACKAGES.map((pkg) => {
-      const qs = pkg.questionIds.map((id) => window.CPNS_QUESTION_MAP[id]).filter(Boolean);
-      const counts = { TWK: 0, TIU: 0, TKP: 0 };
-      qs.forEach((q) => {
-        counts[q.subtest] += 1;
-      });
-      const lastAttempt = (state.history || []).find((h) => h.packageId === pkg.id);
-      const lastBadge = lastAttempt
-        ? `<div class="pkg-last-score ${lastAttempt.evaluation.passed ? 'pass' : 'fail'}">
-             Terakhir: <strong>${lastAttempt.evaluation.totalScore}</strong>/${lastAttempt.evaluation.totalMax}
-             (${lastAttempt.evaluation.passed ? 'Lulus PG' : 'Belum PG'})
-           </div>`
-        : `<div class="pkg-last-score neutral">Belum pernah dikerjakan</div>`;
+    const catPillsHtml = (window.CPNS_PACKAGE_CATEGORIES || [])
+      .map(
+        (c) => `<button type="button" class="cat-pill${activeCat === c.id ? ' active' : ''}" data-action="set-pkg-category" data-category="${esc(c.id)}">${esc(c.label)}</button>`
+      )
+      .join('');
 
-      return `<article class="package-card accent-${esc(pkg.accent)}">
-        <div class="package-card-top">
-          <span class="package-code">${esc(pkg.code)}</span>
-          <span class="package-badge">${esc(pkg.badge)}</span>
-        </div>
-        <h3>${esc(pkg.title)}</h3>
-        <p class="package-desc">${esc(pkg.subtitle)}</p>
-        <div class="package-chips">
-          <span class="chip">${qs.length} Soal</span>
-          <span class="chip">${pkg.durationMinutes} Menit</span>
-          <span class="chip">TWK ${counts.TWK} • TIU ${counts.TIU} • TKP ${counts.TKP}</span>
-        </div>
-        <div class="package-card-footer">
-          ${lastBadge}
-          <button type="button" class="btn btn-primary btn-block" data-action="open-lobby" data-package-id="${esc(pkg.id)}">
-            Buka Lobby &amp; Mulai Try Out →
-          </button>
-        </div>
-      </article>`;
-    }).join('');
+    const packagesHtml = renderPackagesGrid(state, uiState);
 
     const subtestVal = practiceConfig.subtest || 'ALL';
     const topicOptions =
@@ -156,8 +349,13 @@
           ]
         : window.CPNS_TOPICS_BY_SUBTEST[subtestVal] || [];
 
+    const totalBankCount = window.CPNS_QUESTIONS.length;
+    const twkBankCount = window.CPNS_QUESTIONS.filter((q) => q.subtest === 'TWK').length;
+    const tiuBankCount = window.CPNS_QUESTIONS.filter((q) => q.subtest === 'TIU').length;
+    const tkpBankCount = window.CPNS_QUESTIONS.filter((q) => q.subtest === 'TKP').length;
+
     const topicSelectHtml = [
-      `<option value="ALL"${practiceConfig.topic === 'ALL' ? ' selected' : ''}>Semua Topik (${subtestVal === 'ALL' ? '110 soal tersedia' : subtestVal})</option>`,
+      `<option value="ALL"${practiceConfig.topic === 'ALL' ? ' selected' : ''}>Semua Topik (${subtestVal === 'ALL' ? `${totalBankCount} soal tersedia` : subtestVal})</option>`,
       ...topicOptions.map((t) => {
         const count = window.CPNS_QUESTIONS.filter(
           (q) => (subtestVal === 'ALL' || q.subtest === subtestVal) && q.topic === t
@@ -169,47 +367,72 @@
     const wrongCount = (state.wrongIds || []).filter((id) => window.CPNS_QUESTION_MAP[id]).length;
     const bookmarkCount = (state.bookmarks || []).filter((id) => window.CPNS_QUESTION_MAP[id]).length;
 
+    const faqHtml = FAQ_ITEMS.map((item, idx) => {
+      const isOpen = openFaq === idx;
+      return `<div class="faq-item${isOpen ? ' open' : ''}">
+        <button type="button" class="faq-trigger" data-action="toggle-faq" data-faq-index="${idx}" aria-expanded="${isOpen ? 'true' : 'false'}">
+          <span>${esc(item.q)}</span>
+          <span class="faq-chevron" aria-hidden="true">${isOpen ? '−' : '+'}</span>
+        </button>
+        ${isOpen ? `<div class="faq-panel"><p>${esc(item.a)}</p></div>` : ''}
+      </div>`;
+    }).join('');
+
     return `
       <section class="hero-section">
+        <div class="hero-blob blob-1" aria-hidden="true"></div>
+        <div class="hero-blob blob-2" aria-hidden="true"></div>
+
         <div class="hero-content">
           <span class="hero-pill">
             <span class="hero-pill-icon" aria-hidden="true">★</span>
-            Simulasi CAT BKN Terupdate • SKD CPNS
+            Sesuai Kisi-kisi Terbaru, HOTS, dan Soal FR
           </span>
-          <h1>Latih Kemampuan <span class="gradient-text">Try Out CPNS</span> Anda dengan Standar CAT</h1>
+          <h1>Yuk Belajar <span class="hero-highlight">CPNS</span> dengan Bank Soal dan <span class="hero-highlight">Tryout</span> Terukur</h1>
           <p class="hero-subtitle">
-            Asah kecepatan, ketepatan, dan pemahaman kisi-kisi terbaru <strong>TWK, TIU, dan TKP</strong>
-            lengkap dengan timer CAT real-time, analisis passing grade otomatis, serta pembahasan trik cepat.
+            Latihan online dengan <strong>${totalBankCount} soal TWK, TIU, dan TKP</strong> sesuai kisi-kisi terbaru, soal Figural SVG, serta FR pilihan. Dilengkapi skor instan, pembahasan lengkap, analisis kelemahan, dan simulasi peringkat.
           </p>
           <div class="hero-actions">
-            <button type="button" class="btn btn-primary btn-lg" data-action="open-lobby" data-package-id="to-153">
-              Mulai Try Out Akbar #153 →
+            <button type="button" class="btn btn-hero-solid btn-lg" data-action="scroll-to" data-target="section-packages">
+              Lihat Paket Belajar
             </button>
-            <button type="button" class="btn btn-outline btn-lg" data-action="open-profile-modal">
-              Atur Target: ${esc(jalur.label)}
+            <button type="button" class="btn btn-hero-glass btn-lg" data-action="scroll-to" data-target="section-sampler">
+              Coba Simulasi 5 Soal →
             </button>
           </div>
-          <div class="hero-highlights">
-            <span>✓ 110 Soal Lengkap + Figural SVG</span>
-            <span>✓ Passing Grade 65 / 80 / 166</span>
-            <span>✓ Mode Ujian &amp; Mode Belajar Langsung</span>
+          <div class="hero-stats-strip">
+            <div class="hero-stat-item">
+              <strong>${totalBankCount} Soal</strong>
+              <span>HOTS, FR &amp; Figural</span>
+            </div>
+            <div class="hero-stat-item">
+              <strong>4 Paket CAT</strong>
+              <span>Batch 1, Bundle &amp; Mini</span>
+            </div>
+            <div class="hero-stat-item">
+              <strong>65 · 80 · 166</strong>
+              <span>Ambang Batas Resmi</span>
+            </div>
           </div>
         </div>
 
         <aside class="readiness-card" aria-label="Ringkasan kesiapan SKD">
+          <div class="floating-badge fb-top">★ 4.9/5 Standar CAT BKN</div>
+          <div class="floating-badge fb-bottom">✓ Update Soal HOTS &amp; FR</div>
+
           <div class="readiness-header">
             <div>
               <span class="muted-label">Profil Belajar</span>
               <h2>${esc(state.profile.name)}</h2>
               <p class="readiness-target">${esc(state.profile.targetInstansi)}</p>
             </div>
-            <button type="button" class="btn-icon-text" data-action="open-profile-modal" title="Ubah Profil">Ubah</button>
+            <button type="button" class="btn-icon-text" data-action="open-profile-modal" title="Ubah Profil">Atur</button>
           </div>
 
           <div class="readiness-metrics">
             <div class="metric-box">
               <span class="metric-val">${stats.bestFullScore || '—'}</span>
-              <span class="metric-lbl">Skor Terbaik #153</span>
+              <span class="metric-lbl">Skor Terbaik</span>
             </div>
             <div class="metric-box">
               <span class="metric-val">${stats.totalSessions}</span>
@@ -217,7 +440,7 @@
             </div>
             <div class="metric-box">
               <span class="metric-val">${stats.avgPercent}%</span>
-              <span class="metric-lbl">Rata-rata Nilai</span>
+              <span class="metric-lbl">Rata-rata</span>
             </div>
           </div>
 
@@ -227,7 +450,7 @@
                 const p = stats.subtestPct[st];
                 return `<div class="mini-bar-row">
                   <div class="mini-bar-meta">
-                    <span>Akurasi ${st}</span>
+                    <span>Penguasaan ${st}</span>
                     <strong>${p}%</strong>
                   </div>
                   <div class="mini-bar-track">
@@ -242,16 +465,59 @@
 
       ${activeBanner}
 
+      <section class="section-block sampler-section" id="section-sampler">
+        <div class="section-center-head">
+          <span class="section-kicker">SIMULASI TRY OUT</span>
+          <h2>Coba Simulasi Try Out CPNS</h2>
+          <p>Kerjakan 5 contoh soal HOTS &amp; FR berikut, lalu lihat nilai dan pembahasannya. Gratis, langsung di sini!</p>
+        </div>
+        ${renderSamplerCard(uiState && uiState.sampler)}
+        <p class="sampler-footnote">*Ini simulasi singkat 5 soal. Try Out lengkap 110 soal dengan ambang batas resmi &amp; ranking benchmark ada pada Paket Belajar di bawah.</p>
+      </section>
+
       <section class="section-block" id="section-packages">
         <div class="section-head">
           <div>
-            <span class="section-kicker">SIMULASI CAT BKN</span>
-            <h2>Pilih Paket Try Out SKD</h2>
+            <span class="section-kicker">PALING DIMINATI</span>
+            <h2>Paket Belajar &amp; Try Out CAT</h2>
           </div>
-          <p class="section-note">Jalur aktif: <strong>${esc(jalur.label)}</strong> (${esc(jalur.description)})</p>
+          <p class="section-note">Jalur passing grade aktif: <strong>${esc(jalur.label)}</strong></p>
         </div>
-        <div class="packages-grid">
+
+        <div class="catalog-toolbar">
+          <div class="cat-pills" role="tablist" aria-label="Filter kategori paket">${catPillsHtml}</div>
+          <div class="catalog-search">
+            <input type="search" id="pkg-search-input" value="${esc(pkgSearch)}" placeholder="Cari paket belajar (contoh: Batch 1, HOTS, Bundle)..." aria-label="Cari paket belajar">
+          </div>
+        </div>
+
+        <div class="packages-grid" id="packages-grid-container">
           ${packagesHtml}
+        </div>
+      </section>
+
+      <section class="section-block features-band" aria-label="Keunggulan platform">
+        <div class="features-grid">
+          <div class="feature-tile">
+            <span class="feature-icon" aria-hidden="true">⏱</span>
+            <h3>Simulasi CAT BKN</h3>
+            <p>Antarmuka ujian lengkap dengan timer hitung mundur, navigator nomor, dan tanda Ragu-ragu.</p>
+          </div>
+          <div class="feature-tile">
+            <span class="feature-icon" aria-hidden="true">⚡</span>
+            <h3>Hasil Langsung Keluar</h3>
+            <p>Skor total, rincian TWK/TIU/TKP, dan status ambang batas KemenPANRB langsung tampil seketika.</p>
+          </div>
+          <div class="feature-tile">
+            <span class="feature-icon" aria-hidden="true">📘</span>
+            <h3>Pembahasan + Trik Cepat</h3>
+            <p>Setiap soal dilengkapi kunci jawaban atau bobot TKP 1–5 beserta cara cepat pengerjaan.</p>
+          </div>
+          <div class="feature-tile">
+            <span class="feature-icon" aria-hidden="true">📊</span>
+            <h3>Analisis Kelemahan</h3>
+            <p>Ketahui topik terlemah dan ulangi soal salah secara otomatis hingga benar-benar dikuasai.</p>
+          </div>
         </div>
       </section>
 
@@ -269,10 +535,10 @@
             <div class="field">
               <label for="prac-subtest">Subtes SKD</label>
               <select id="prac-subtest" name="subtest">
-                <option value="ALL"${subtestVal === 'ALL' ? ' selected' : ''}>Semua Subtes (TWK + TIU + TKP)</option>
-                <option value="TWK"${subtestVal === 'TWK' ? ' selected' : ''}>TWK — Tes Wawasan Kebangsaan (30 soal)</option>
-                <option value="TIU"${subtestVal === 'TIU' ? ' selected' : ''}>TIU — Tes Intelegensia Umum (35 soal)</option>
-                <option value="TKP"${subtestVal === 'TKP' ? ' selected' : ''}>TKP — Tes Karakteristik Pribadi (45 soal)</option>
+                <option value="ALL"${subtestVal === 'ALL' ? ' selected' : ''}>Semua Subtes (${totalBankCount} soal)</option>
+                <option value="TWK"${subtestVal === 'TWK' ? ' selected' : ''}>TWK — Wawasan Kebangsaan (${twkBankCount} soal)</option>
+                <option value="TIU"${subtestVal === 'TIU' ? ' selected' : ''}>TIU — Intelegensia Umum (${tiuBankCount} soal)</option>
+                <option value="TKP"${subtestVal === 'TKP' ? ' selected' : ''}>TKP — Karakteristik Pribadi (${tkpBankCount} soal)</option>
               </select>
             </div>
 
@@ -307,7 +573,7 @@
             </label>
 
             <div class="builder-span">
-              <button type="submit" class="btn btn-violet btn-block">Mulai Latihan Terarah →</button>
+              <button type="submit" class="btn btn-primary btn-block">Mulai Latihan Terarah →</button>
             </div>
           </form>
         </div>
@@ -347,6 +613,15 @@
             </button>
           </div>
         </div>
+      </section>
+
+      <section class="section-block faq-section" id="section-faq">
+        <div class="section-center-head">
+          <span class="section-kicker">BANTUAN &amp; PANDUAN</span>
+          <h2>Pertanyaan yang Sering Diajukan (FAQ)</h2>
+          <p>Informasi cepat mengenai simulasi CAT, passing grade resmi, dan cara mengoptimalkan latihan.</p>
+        </div>
+        <div class="faq-list">${faqHtml}</div>
       </section>
     `;
   }
@@ -1063,10 +1338,10 @@
     const dots = points
       .map(
         (p, idx) => `<g>
-          <circle cx="${p.x}" cy="${p.y}" r="5" fill="#1d4ed8" stroke="#ffffff" stroke-width="2">
+          <circle cx="${p.x}" cy="${p.y}" r="5" fill="#c13383" stroke="#ffffff" stroke-width="2">
             <title>Sesi ${idx + 1}: ${esc(p.label)} (${p.score} / ${p.pct}%)</title>
           </circle>
-          <text x="${p.x}" y="${p.y - 10}" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">${p.pct}%</text>
+          <text x="${p.x}" y="${p.y - 10}" text-anchor="middle" font-size="11" font-weight="700" fill="#1f2937">${p.pct}%</text>
         </g>`
       )
       .join('');
@@ -1075,13 +1350,13 @@
       <svg viewBox="0 0 ${w} ${h}" class="trend-svg" role="img" aria-label="Grafik tren persentase skor latihan CPNS">
         <defs>
           <linearGradient id="cpnsTrendFill" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#2563eb" stop-opacity="0.28"/>
-            <stop offset="100%" stop-color="#2563eb" stop-opacity="0.02"/>
+            <stop offset="0%" stop-color="#c13383" stop-opacity="0.28"/>
+            <stop offset="100%" stop-color="#d9589e" stop-opacity="0.02"/>
           </linearGradient>
         </defs>
         ${gridLines}
         <path d="${areaPath}" fill="url(#cpnsTrendFill)"/>
-        <polyline fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="${polyline}"/>
+        <polyline fill="none" stroke="#c13383" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="${polyline}"/>
         ${dots}
       </svg>
     `;
@@ -1124,7 +1399,7 @@
           .join('')
       : `<div class="empty-state-card">
           <h3>Belum Ada Riwayat Pengerjaan</h3>
-          <p>Mulai paket Try Out #153 atau Latihan Terarah untuk melihat statistik kemajuan Anda di sini.</p>
+          <p>Mulai paket Tryout CPNS Batch 1 atau Latihan Terarah untuk melihat statistik kemajuan Anda di sini.</p>
           <button type="button" class="btn btn-primary" data-action="go-home">Pilih Paket Try Out →</button>
         </div>`;
 
@@ -1166,6 +1441,7 @@
     esc,
     formatDuration,
     renderDashboard,
+    renderPackagesGrid,
     renderLobby,
     renderExam,
     renderResult,

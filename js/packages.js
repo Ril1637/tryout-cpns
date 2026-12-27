@@ -6,7 +6,8 @@
   const allQuestions = [
     ...(window.CPNS_BANK_TWK || []),
     ...(window.CPNS_BANK_TIU || []),
-    ...(window.CPNS_BANK_TKP || [])
+    ...(window.CPNS_BANK_TKP || []),
+    ...(window.CPNS_BANK_FR || [])
   ];
 
   const questionMap = Object.create(null);
@@ -16,6 +17,7 @@
 
   window.CPNS_QUESTIONS = allQuestions;
   window.CPNS_QUESTION_MAP = questionMap;
+  window.CPNS_SAMPLER_IDS = ['fr-tiu-01', 'fr-tiu-02', 'fr-tiu-03', 'fr-twk-01', 'fr-tkp-01'];
 
   // Profil Passing Grade resmi SKD CPNS
   window.CPNS_JALUR_PROFILES = {
@@ -63,58 +65,102 @@
     return [...twkIds, ...tiuIds, ...tkpIds];
   }
 
+  function buildFullSkdIds() {
+    return [
+      ...(window.CPNS_BANK_TWK || []),
+      ...(window.CPNS_BANK_TIU || []),
+      ...(window.CPNS_BANK_TKP || [])
+    ].map((q) => q.id);
+  }
+
+  function buildBundleIds() {
+    // 18 TWK, 22 TIU, 20 TKP = 60 soal (memadukan 15 soal FR terbaru + 45 HOTS/Sedang pilihan)
+    const frTwk = pickIds('TWK', (q) => q.id.startsWith('fr-'));
+    const extraTwk = pickIds('TWK', (q) => !q.id.startsWith('fr-') && (q.difficulty === 'HOTS' || q.difficulty === 'Sedang'), 18 - frTwk.length);
+    const frTiu = pickIds('TIU', (q) => q.id.startsWith('fr-'));
+    const extraTiu = pickIds('TIU', (q) => !q.id.startsWith('fr-') && (q.difficulty === 'HOTS' || q.difficulty === 'Sedang'), 22 - frTiu.length);
+    const frTkp = pickIds('TKP', (q) => q.id.startsWith('fr-'));
+    const extraTkp = pickIds('TKP', (q) => !q.id.startsWith('fr-') && q.difficulty === 'HOTS', 20 - frTkp.length);
+    return [...frTwk, ...extraTwk, ...frTiu, ...extraTiu, ...frTkp, ...extraTkp];
+  }
+
   function buildHotsIds() {
-    // 12 TWK, 15 TIU, 13 TKP = 40 soal penalaran tinggi
-    const twk = pickIds('TWK', (q) => q.difficulty === 'HOTS' || q.difficulty === 'Sedang', 12);
-    const tiu = [
-      'tiu-04', 'tiu-06', 'tiu-07', 'tiu-10', 'tiu-11',
-      'tiu-13', 'tiu-14', 'tiu-16', 'tiu-17', 'tiu-24',
-      'tiu-26', 'tiu-27', 'tiu-28', 'tiu-31', 'tiu-35'
+    // 15 TWK, 15 TIU, 15 TKP = 45 soal HOTS & FR tingkat tinggi
+    const twk = [
+      ...pickIds('TWK', (q) => q.id.startsWith('fr-')),
+      ...pickIds('TWK', (q) => !q.id.startsWith('fr-') && q.difficulty === 'HOTS', 10)
     ];
-    const tkp = pickIds('TKP', (q) => q.difficulty === 'HOTS', 13);
-    const tkpSet = new Set(tkp);
-    if (tkp.length < 13) {
-      allQuestions
-        .filter((q) => q.subtest === 'TKP' && !tkpSet.has(q.id))
-        .slice(0, 13 - tkp.length)
-        .forEach((q) => tkp.push(q.id));
-    }
+    const tiu = [
+      ...pickIds('TIU', (q) => q.id.startsWith('fr-')),
+      'tiu-04', 'tiu-07', 'tiu-11', 'tiu-13', 'tiu-14',
+      'tiu-24', 'tiu-26', 'tiu-27', 'tiu-28', 'tiu-35'
+    ];
+    const tkp = [
+      ...pickIds('TKP', (q) => q.id.startsWith('fr-')),
+      ...pickIds('TKP', (q) => !q.id.startsWith('fr-') && q.difficulty === 'HOTS', 10)
+    ];
     return [...twk, ...tiu, ...tkp];
   }
+
+  window.CPNS_PACKAGE_CATEGORIES = [
+    { id: 'ALL', label: 'Semua Paket' },
+    { id: 'skd', label: 'SKD Full CAT' },
+    { id: 'hots', label: 'HOTS & FR Terbaru' },
+    { id: 'mini', label: 'Mini Try Out' }
+  ];
 
   window.CPNS_PACKAGES = [
     {
       id: 'to-153',
-      code: 'TRY OUT #153',
-      title: 'Try Out Akbar SKD #153 — Standar CAT BKN',
-      subtitle: 'Simulasi lengkap 110 soal (30 TWK, 35 TIU, 45 TKP) dengan durasi resmi 100 menit dan aturan ambang batas KemenPANRB.',
-      badge: 'Paket Utama',
+      code: 'BATCH 1 • CAT BKN',
+      category: 'skd',
+      title: 'Tryout CPNS Batch 1 — Full-Scale SKD 110 Soal',
+      subtitle: 'Simulasi CAT BKN lengkap 110 soal (30 TWK, 35 TIU, 45 TKP) berdurasi 100 menit sesuai kisi-kisi terbaru & ambang batas resmi.',
+      badge: 'Best Seller',
+      typeLabel: 'Try Out Online',
       accent: 'primary',
       durationMinutes: 100,
       isFullSkd: true,
-      questionIds: allQuestions.map((q) => q.id)
+      questionIds: buildFullSkdIds()
     },
     {
-      id: 'to-154',
-      code: 'TRY OUT #154',
-      title: 'Try Out Mini SKD #154 — Uji Cepat 30 Soal',
-      subtitle: 'Simulasi proporsional 30 soal (8 TWK, 10 TIU, 12 TKP) berdurasi 28 menit untuk latihan harian bertempo cepat.',
-      badge: 'Cepat & Padat',
-      accent: 'violet',
-      durationMinutes: 28,
+      id: 'to-bundle',
+      code: 'BUNDLE 1 & 2',
+      category: 'hots',
+      title: 'Bundle Akselerasi Tryout — Soal HOTS & FR (60 Soal)',
+      subtitle: 'Paket gabungan 60 soal terkurasi (18 TWK, 22 TIU, 20 TKP) termasuk 15 soal FR terbaru untuk evaluasi cepat dan penguatan strategi.',
+      badge: 'HOTS + FR',
+      typeLabel: 'Try Out Online',
+      accent: 'amber',
+      durationMinutes: 55,
       isFullSkd: false,
-      questionIds: buildMiniIds()
+      questionIds: buildBundleIds()
     },
     {
       id: 'to-155',
-      code: 'TRY OUT #155',
-      title: 'Try Out Fokus HOTS & Penalaran #155',
-      subtitle: '40 soal menantang mencakup TWK studi kasus, TIU analitis & figural SVG, serta dilema TKP anti-radikalisme dan pelayanan.',
-      badge: 'HOTS Pilihan',
-      accent: 'amber',
-      durationMinutes: 40,
+      code: 'BANK SOAL FR',
+      category: 'hots',
+      title: 'Bank Soal HOTS & FR Pilihan — Penalaran Tinggi',
+      subtitle: '45 soal menantang (15 TWK, 15 TIU, 15 TKP) mencakup studi kasus Pancasila, deret bertingkat, figural SVG, dan dilema profesionalisme.',
+      badge: 'FR Terbaru',
+      typeLabel: 'Latihan HOTS',
+      accent: 'violet',
+      durationMinutes: 45,
       isFullSkd: false,
       questionIds: buildHotsIds()
+    },
+    {
+      id: 'to-154',
+      code: 'MINI TRYOUT',
+      category: 'mini',
+      title: 'Tryout Mini SKD — Uji Cepat Harian (30 Soal)',
+      subtitle: 'Simulasi proporsional 30 soal (8 TWK, 10 TIU, 12 TKP) berdurasi 28 menit untuk latihan konsisten di sela kesibukan.',
+      badge: 'Gratis • Cepat',
+      typeLabel: 'Mini CAT',
+      accent: 'emerald',
+      durationMinutes: 28,
+      isFullSkd: false,
+      questionIds: buildMiniIds()
     }
   ];
 
